@@ -234,6 +234,7 @@ impl Validator for ModelFieldsValidator {
                     }
                     Ok(None) => {
                         // This means there was no default value
+                        state.has_field_error = true;
                         errors.push(lookup_key.error(
                             ErrorTypeDefaults::Missing,
                             input,

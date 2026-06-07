@@ -259,6 +259,7 @@ impl Validator for TypedDictValidator {
                     }
                     Ok(None) => {
                         // This means there was no default value
+                        state.has_field_error = true;
                         if field.required {
                             errors.push(lookup_key.error(
                                 ErrorTypeDefaults::Missing,
